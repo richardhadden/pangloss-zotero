@@ -14,11 +14,11 @@ from ulid import ULID
 from pangloss_zotero.zotero_types import ZoteroItemResponse
 
 
-class Source(HeritableTrait):
+class ReferenceType(HeritableTrait):
     pass
 
 
-class ZoteroEntry(BaseNode, Source):
+class ZoteroEntry(BaseNode, ReferenceType):
     class Meta(BaseMeta):
         create = False
         edit = False
