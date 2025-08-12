@@ -83,7 +83,7 @@ class ZoteroEntry(BaseNode, ReferenceType):
         update_node_data_identifier = query_object.params.add(params_dict)
 
         query_object.merge_query_strings.append(f"""
-        MERGE ({query_object.return_identifier}:ZoteroEntry:BaseNode:PgIndexableNode {{zotero_key: ${zotero_key_identifier}}})
+        MERGE ({query_object.return_identifier}:ZoteroEntry:BaseNode:PgIndexableNode:ReferenceType {{zotero_key: ${zotero_key_identifier}}})
             ON CREATE
                 SET {query_object.return_identifier} += ${create_node_data_identifier}
             ON MATCH
